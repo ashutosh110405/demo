@@ -44,22 +44,26 @@
 # why this is synchronous? :- Because one we are waiting for one task to finish before starting other
 # suppose we are downloading 100 image it takes 100*3=300 seconds because each image is approx taking 3 seconds.
 
+import asyncio
 import time
 
-def call_api(url):
+async def call_api(url):
     print(f"calling api for image")
-    time.sleep(3)
+    await asyncio.sleep(3)
     print(f"received api response for --{url} !!!")
 
-def download_image(name):
+async def download_image(name):
     print("starting download")
-    call_api(f"images.com/download/{name}")
+    await call_api(f"images.com/download/{name}")
     print(f"done downloadig --{name}")
 
 start = time.time()
 
-download_image("image-1.jpg")
-download_image("image-2.jpg")
+async def main():
+    await download_image("image-1.jpg")
+    await download_image("image-2.jpg")
+
+asyncio.run(main())
 
 time_taken = time.time() - start
 

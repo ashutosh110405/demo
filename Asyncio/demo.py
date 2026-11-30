@@ -12,7 +12,7 @@ import time
 async def call_api(url):                                # couroutine
     # the moment i write async before any function, that function become coroutine. 
     print(f"calling api for image")
-    time.sleep(3)
+    await asyncio.sleep(3)
     print(f"received api response for --{url} !!!")
 
 async def download_image(name):                         # coroutine
