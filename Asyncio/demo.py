@@ -73,10 +73,10 @@ async def main():   # i am going to call this is my main function and this is al
 
 
 
-    coro3 = download_image("image-3.jpg")                  # coroutine object
-    print(f"here {type(coro3)}")
+    # coro3 = download_image("image-3.jpg")                  # coroutine object
+    # print(f"here {type(coro3)}")
 
-    print(f"here {type(await coro3)}")
+    # print(f"here {type(await coro3)}")
 
     # print(type( download......))
 
