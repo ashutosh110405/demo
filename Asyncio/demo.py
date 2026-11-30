@@ -47,8 +47,10 @@ async def main():   # i am going to call this is my main function and this is al
     # if you look at this download image now, this is a function call. if i run this code, it is not going to execute anything.
 
 
-    await download_image("image-1.jpg")                  # coroutine object
-    await download_image("image-2.jpg")                  # coroutine object
+    await asyncio.gather(
+        download_image("image-1.jpg"),                   # coroutine object
+        download_image("image-2.jpg"),                   # coroutine object
+    )
     # since this is not a function....this is co-routine
     # we have to create co-routine object.---------------------------------------------------------------
     # how do we execute it?
@@ -71,10 +73,10 @@ async def main():   # i am going to call this is my main function and this is al
 
 
 
-    # coro3 = download_image("image-3.jpg")                  # coroutine object
-    # print(f"here {type(coro1)}")
+    coro3 = download_image("image-3.jpg")                  # coroutine object
+    print(f"here {type(coro3)}")
 
-    # print(f"here {type(await coro3)}")
+    print(f"here {type(await coro3)}")
 
     # print(type( download......))
 
